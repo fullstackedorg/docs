@@ -1,0 +1,434 @@
+/*
+ * @fullstacked/docs - Renderer styles: syntax tokens, highlighted code, Markdown prose, alerts,
+ * Mermaid cards and the fullscreen viewer, UI snippets and KaTeX formulas. They read the
+ * Blueprint design tokens (--fs-*) and button classes: import theme.css too unless the page
+ * already defines them (FullStacked Cloud Console).
+ */
+
+.code-pre {
+    background-color: var(--fs-bg-input);
+    border: 1px solid var(--fs-border-default);
+    border-radius: 4px;
+    padding: 12px;
+    color: var(--fs-text-code);
+    font-family: var(--fs-font-mono);
+    font-size: 11px;
+    line-height: 1.55;
+    overflow: auto;
+    max-height: 420px;
+    white-space: pre;
+}
+
+/* ---------- Syntax tokens (highlight/highlight.ts) ---------- */
+
+.tok-comment {
+    color: var(--fs-text-tertiary);
+}
+.tok-string {
+    color: #86efac;
+}
+.tok-keyword {
+    color: #c4b5fd;
+}
+.tok-number {
+    color: #fcd34d;
+}
+.tok-variable {
+    color: #67e8f9;
+}
+.tok-property {
+    color: var(--fs-brand-subtle-text);
+}
+.tok-function {
+    color: #93c5fd;
+}
+.tok-type {
+    color: #5eead4;
+}
+.tok-tag {
+    color: #f472b6;
+}
+.tok-operator {
+    color: var(--fs-text-secondary);
+}
+
+/* ---------- Markdown documents ---------- */
+
+.ui-snippet-toggle,
+.mermaid-zoom {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--fs-border-default);
+    border-radius: 4px;
+}
+.markdown-body {
+    color: var(--fs-text-primary);
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
+.markdown-body > * + *,
+.md-prose > * + * {
+    margin-top: 12px;
+}
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+    margin-top: 24px;
+    line-height: 1.3;
+    font-weight: 600;
+    scroll-margin-top: 16px;
+}
+.markdown-body h1 {
+    font-size: 24px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--fs-border-subtle);
+}
+.markdown-body h2 {
+    font-size: 19px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--fs-border-subtle);
+}
+.markdown-body h3 {
+    font-size: 16px;
+}
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+    font-size: 14px;
+}
+.md-prose > :first-child {
+    margin-top: 0;
+}
+.markdown-body ul,
+.markdown-body ol {
+    padding-left: 24px;
+}
+.markdown-body li + li {
+    margin-top: 4px;
+}
+.markdown-body li > input[type="checkbox"] {
+    margin-right: 6px;
+}
+.markdown-body blockquote {
+    padding: 2px 12px;
+    border-left: 3px solid var(--fs-border-strong);
+    color: var(--fs-text-secondary);
+}
+.markdown-body hr {
+    border: none;
+    border-top: 1px solid var(--fs-border-default);
+}
+.markdown-body :not(pre) > code {
+    display: inline;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background-color: var(--fs-bg-elevated);
+    color: var(--fs-text-code);
+    font-size: 12px;
+}
+.markdown-body table {
+    display: block;
+    max-width: 100%;
+    overflow: auto;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.markdown-body th,
+.markdown-body td {
+    padding: 6px 12px;
+    border: 1px solid var(--fs-border-default);
+}
+.markdown-body th {
+    background-color: var(--fs-bg-elevated);
+    font-weight: 600;
+}
+.markdown-body img {
+    max-width: 100%;
+}
+.md-image-missing {
+    display: inline-block;
+    min-width: 40px;
+    min-height: 20px;
+    border: 1px dashed var(--fs-border-strong);
+}
+.md-code {
+    border: 1px solid var(--fs-border-default);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.md-code-head,
+.katex-display-head,
+.mermaid-head,
+.ui-snippet-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 8px;
+    background-color: var(--fs-bg-elevated);
+    border-bottom: 1px solid var(--fs-border-default);
+}
+.md-code-lang {
+    color: var(--fs-text-tertiary);
+    font-family: var(--fs-font-mono);
+    font-size: 11px;
+}
+.md-code .code-pre {
+    border: none;
+    border-radius: 0;
+    font-size: 12px;
+    max-height: 560px;
+}
+.markdown-alert {
+    padding: 8px 14px;
+    border-left: 3px solid var(--fs-border-strong);
+    border-radius: 3px;
+    background-color: var(--fs-bg-surface);
+}
+.markdown-alert > * + * {
+    margin-top: 8px;
+}
+.markdown-alert-title {
+    font-weight: 600;
+}
+.markdown-alert-note {
+    border-left-color: var(--fs-brand-primary);
+}
+.markdown-alert-note .markdown-alert-title {
+    color: var(--fs-brand-accent);
+}
+.markdown-alert-tip {
+    border-left-color: var(--fs-status-success);
+}
+.markdown-alert-tip .markdown-alert-title {
+    color: var(--fs-status-success);
+}
+.markdown-alert-important {
+    border-left-color: #a78bfa;
+}
+.markdown-alert-important .markdown-alert-title {
+    color: #c4b5fd;
+}
+.markdown-alert-warning {
+    border-left-color: var(--fs-status-warning);
+}
+.markdown-alert-warning .markdown-alert-title {
+    color: var(--fs-status-warning);
+}
+.markdown-alert-caution {
+    border-left-color: var(--fs-status-danger);
+}
+.markdown-alert-caution .markdown-alert-title {
+    color: var(--fs-danger-text);
+}
+
+/* Mermaid diagrams */
+.mermaid-box,
+.ui-snippet-box,
+.katex-display-block {
+    border: 1px solid var(--fs-border-default);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.mermaid-canvas {
+    padding: 16px;
+    overflow: auto;
+    background-color: var(--fs-bg-surface);
+}
+.mermaid-svg {
+    display: flex;
+    justify-content: center;
+}
+.mermaid-svg svg {
+    max-width: 100%;
+    height: auto;
+}
+.mermaid-loading {
+    padding: 16px;
+}
+.mermaid-error {
+    padding: 10px 12px;
+    background-color: var(--fs-danger-bg);
+    color: var(--fs-danger-text);
+    font-size: 12px;
+}
+.mermaid-error pre {
+    margin-top: 6px;
+    white-space: pre-wrap;
+    font-size: 11px;
+}
+.diagram-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--fs-bg-base);
+}
+.diagram-modal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--fs-border-default);
+    background-color: var(--fs-bg-surface);
+}
+.diagram-modal-stage {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+}
+.diagram-modal-stage:active {
+    cursor: grabbing;
+}
+.diagram-modal-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+}
+.diagram-modal-canvas svg {
+    width: 100%;
+    height: 100%;
+    max-width: none !important;
+}
+
+/* UI snippets */
+.ui-snippet-bar {
+    flex-wrap: wrap;
+    row-gap: 4px;
+}
+.ui-snippet-title {
+    flex: 1 1 160px;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--fs-text-secondary);
+    font-size: 12px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.ui-snippet-tools,
+.ui-snippet-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.ui-snippet-tools {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+}
+.ui-snippet-group {
+    padding-left: 6px;
+    border-left: 1px solid var(--fs-border-default);
+}
+.btn-icon.btn-sm {
+    padding: 4px;
+}
+/* Narrow cards (phones, split views): title on its own line, the tools on one spread row. */
+.ui-snippet-box {
+    container-type: inline-size;
+}
+@container (max-width: 520px) {
+    .ui-snippet-title {
+        flex-basis: 100%;
+    }
+    .ui-snippet-tools {
+        flex: 1 1 100%;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 4px;
+    }
+    .ui-snippet-group {
+        padding-left: 4px;
+    }
+}
+/* The viewport presets do nothing on a card already narrower than a tablet. */
+@container (max-width: 400px) {
+    .ui-snippet-viewport {
+        display: none;
+    }
+}
+.ui-snippet-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background-color: var(--fs-danger-bg);
+    color: var(--fs-danger-text);
+    font-family: var(--fs-font-mono);
+    font-size: 12px;
+}
+.ui-snippet-body.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.ui-snippet-stage {
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+    background-color: var(--fs-bg-input);
+    overflow: auto;
+}
+.ui-snippet-stage iframe {
+    display: block;
+    border: 1px solid var(--fs-border-default);
+    border-radius: 3px;
+    background-color: transparent;
+}
+.ui-snippet-inspector {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    min-width: 0;
+}
+.ui-snippet-code {
+    margin: 0;
+}
+/* Expanded: the card becomes the fullscreen .diagram-modal; the frame fills the stage. */
+.ui-snippet-box.diagram-modal {
+    border: none;
+    border-radius: 0;
+}
+.ui-snippet-box.diagram-modal .ui-snippet-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+.ui-snippet-box.diagram-modal .ui-snippet-stage {
+    height: 100%;
+}
+.ui-snippet-box.diagram-modal .ui-snippet-stage iframe {
+    min-height: 100%;
+}
+.ui-snippet-box.diagram-modal .ui-snippet-inspector {
+    overflow: auto;
+}
+
+/* KaTeX formulas */
+.katex-display-label {
+    color: var(--fs-text-tertiary);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.katex-display-body {
+    padding: 14px 16px;
+    overflow-x: auto;
+    background-color: var(--fs-bg-surface);
+}
+.katex-display-body .katex-display {
+    margin: 0;
+}
+.katex-inline .katex {
+    font-size: 1.05em;
+}

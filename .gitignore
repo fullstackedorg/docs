@@ -1,0 +1,7 @@
+node_modules
+dist
+app/out
+app/web
+_site
+*.tgz
+.DS_Store

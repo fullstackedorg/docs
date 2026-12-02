@@ -1,0 +1,98 @@
+{
+    "name": "@fullstacked/docs",
+    "version": "0.1.0",
+    "description": "The FullStacked Markdown docs renderer (GitHub alerts, highlighted code, Mermaid, KaTeX, live UI snippets) as a React component, the `docs` CLI that opens a folder's docs in the browser, re-rendered as you edit, and `docs build`, a static site of them for GitHub Pages.",
+    "keywords": [
+        "markdown",
+        "docs",
+        "renderer",
+        "mermaid",
+        "katex",
+        "react",
+        "cli",
+        "fullstacked"
+    ],
+    "homepage": "https://github.com/fullstackedorg/docs#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/fullstackedorg/docs.git"
+    },
+    "license": "MIT",
+    "type": "module",
+    "engines": {
+        "node": ">=24"
+    },
+    "bin": {
+        "docs": "bin/docs.js"
+    },
+    "exports": {
+        ".": {
+            "types": "./src/index.ts",
+            "node": "./dist/index.js",
+            "default": "./src/index.ts"
+        },
+        "./highlight": {
+            "types": "./src/highlight/highlight.ts",
+            "node": "./dist/highlight.js",
+            "default": "./src/highlight/highlight.ts"
+        },
+        "./styles.css": "./src/styles.css",
+        "./theme.css": "./src/theme.css"
+    },
+    "files": [
+        "src",
+        "dist",
+        "app/out",
+        "app/web",
+        "bin",
+        "README.md",
+        "LICENSE"
+    ],
+    "scripts": {
+        "build": "node scripts/build.ts",
+        "prepack": "node scripts/build.ts",
+        "start": "node bin/docs.js",
+        "fmt": "prettier --write .",
+        "fmt:check": "prettier --check .",
+        "typecheck": "tsc --noEmit",
+        "check": "npm run fmt:check && npm run typecheck",
+        "test": "node --test \"test/*.test.ts\""
+    },
+    "prettier": {
+        "tabWidth": 4,
+        "useTabs": false,
+        "semi": true,
+        "singleQuote": false,
+        "trailingComma": "es5",
+        "printWidth": 100,
+        "arrowParens": "always"
+    },
+    "dependencies": {
+        "dompurify": "^3.5.1",
+        "fullstacked": "^1.0.1",
+        "katex": "^0.19.1",
+        "marked": "^18.4.0",
+        "mermaid": "^12.4.1"
+    },
+    "peerDependencies": {
+        "react": "^19.3.1"
+    },
+    "peerDependenciesMeta": {
+        "react": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.11",
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.3.0",
+        "esbuild": "^0.28.2",
+        "prettier": "^3.10.1",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "typescript": "^7.0.2"
+    },
+    "allowScripts": {
+        "esbuild": true
+    }
+}
